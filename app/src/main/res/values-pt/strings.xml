@@ -278,4 +278,5 @@ Substituí-los pelos novos valores?"</string>
     <string name="update_dialog_open">Abrir atualização</string>
     <string name="update_already_latest">Você está na versão mais recente</string>
     <string name="update_check_failed">Falha ao verificar atualizações; tente novamente mais tarde</string>
+    <string name="about_updates">Atualizações</string>
 </resources>

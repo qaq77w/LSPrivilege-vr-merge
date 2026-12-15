@@ -148,6 +148,26 @@ internal fun AboutScreen(
                 }
             }
 
+            item(key = "updates-title") {
+                SmallTitle(text = stringResource(R.string.about_updates))
+            }
+            item(key = "updates") {
+                Card {
+                    Column {
+                        SwitchPreference(
+                            checked = state.autoUpdateCheckEnabled,
+                            onCheckedChange = actions::onAutoUpdateCheckChanged,
+                            title = stringResource(R.string.about_auto_update_check),
+                            summary = stringResource(R.string.about_auto_update_check_summary),
+                        )
+                        ArrowPreference(
+                            title = stringResource(R.string.about_check_updates),
+                            summary = stringResource(R.string.about_check_updates_summary),
+                            onClick = actions::onCheckForUpdates,
+                        )
+                    }
+                }
+            }
             item(key = "project-title") {
                 SmallTitle(text = stringResource(R.string.about_project))
             }
@@ -157,25 +177,6 @@ internal fun AboutScreen(
                     summary = "github.com/qaq77w/LSPrivilege-vr-merge",
                     onClick = { uriHandler.openUri("https://github.com/qaq77w/LSPrivilege-vr-merge") },
                 )
-            }
-            item(key = "auto-update") {
-                Card {
-                    SwitchPreference(
-                        checked = state.autoUpdateCheckEnabled,
-                        onCheckedChange = actions::onAutoUpdateCheckChanged,
-                        title = stringResource(R.string.about_auto_update_check),
-                        summary = stringResource(R.string.about_auto_update_check_summary),
-                    )
-                }
-            }
-            item(key = "check-update") {
-                Card {
-                    ArrowPreference(
-                        title = stringResource(R.string.about_check_updates),
-                        summary = stringResource(R.string.about_check_updates_summary),
-                        onClick = actions::onCheckForUpdates,
-                    )
-                }
             }
             item(key = "origins-title") {
                 SmallTitle(text = stringResource(R.string.about_origins))

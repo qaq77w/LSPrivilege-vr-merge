@@ -278,4 +278,5 @@
     <string name="update_dialog_open">فتح التحديث</string>
     <string name="update_already_latest">لديك أحدث إصدار</string>
     <string name="update_check_failed">فشل التحقق من التحديثات؛ حاول لاحقًا</string>
+    <string name="about_updates">التحديثات</string>
 </resources>
