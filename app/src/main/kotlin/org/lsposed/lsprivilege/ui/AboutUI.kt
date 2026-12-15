@@ -152,7 +152,12 @@ internal fun AboutScreen(
                 SmallTitle(text = stringResource(R.string.about_updates))
             }
             item(key = "updates") {
-                Card {
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp)
+                        .padding(bottom = 12.dp)
+                ) {
                     Column {
                         SwitchPreference(
                             checked = state.autoUpdateCheckEnabled,
