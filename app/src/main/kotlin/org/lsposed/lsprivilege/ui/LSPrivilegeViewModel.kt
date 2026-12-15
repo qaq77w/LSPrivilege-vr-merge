@@ -1323,7 +1323,7 @@ class LSPrivilegeViewModel(
     }
 
     private fun mediatekDocUrl(): String =
-        "https://github.com/LSPosed/LSPrivilege/blob/main/docs/kernel_profiles/" +
+        "https://github.com/qaq77w/LSPrivilege-vr-merge/blob/main/docs/kernel_profiles/" +
                 if (Locale.getDefault().language == "zh") "MEDIATEK_ZH.md" else "MEDIATEK.md"
 
     private suspend fun runParse(

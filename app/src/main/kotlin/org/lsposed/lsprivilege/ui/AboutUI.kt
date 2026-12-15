@@ -149,8 +149,8 @@ internal fun AboutScreen(onBack: () -> Unit) {
             item(key = "source") {
                 AboutLink(
                     title = stringResource(R.string.about_source_code),
-                    summary = "github.com/LSPosed/LSPrivilege",
-                    onClick = { uriHandler.openUri("https://github.com/LSPosed/LSPrivilege") },
+                    summary = "github.com/qaq77w/LSPrivilege-vr-merge",
+                    onClick = { uriHandler.openUri("https://github.com/qaq77w/LSPrivilege-vr-merge") },
                 )
             }
             item(key = "origins-title") {
@@ -176,8 +176,8 @@ internal fun AboutScreen(onBack: () -> Unit) {
                 SmallTitle(text = stringResource(R.string.about_open_source))
             }
             item(key = "license") {
-                AboutLink("Apache License 2.0", "github.com/LSPosed/LSPrivilege/LICENSE") {
-                    uriHandler.openUri("https://github.com/LSPosed/LSPrivilege/blob/main/LICENSE")
+                AboutLink("Apache License 2.0", "github.com/qaq77w/LSPrivilege-vr-merge/LICENSE") {
+                    uriHandler.openUri("https://github.com/qaq77w/LSPrivilege-vr-merge/blob/main/LICENSE")
                 }
             }
             item(key = "miuix") {

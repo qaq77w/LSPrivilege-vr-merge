@@ -281,7 +281,7 @@ jobs:
           short_hash = os.environ.get("SHORT_HASH", "Unknown")
           commit_count = os.environ.get("COMMIT_COUNT", "0")
           commit_msg = os.environ.get("COMMIT_MSG", "No commit message").strip()
-          repo = os.environ.get("GITHUB_REPOSITORY", "LSPosed/LSPrivilege")
+          repo = os.environ.get("GITHUB_REPOSITORY", "qaq77w/LSPrivilege-vr-merge")
           sha = os.environ.get("GITHUB_SHA", "")
 
           with open("release-files/sha256sum.txt", "r", encoding="utf-8") as f:

@@ -72,7 +72,7 @@ import java.util.Locale
 /* Field reference and validation rules live in the repository docs; pick the
  * page matching the system language. */
 private const val ProfileDocsBase =
-    "https://github.com/LSPosed/LSPrivilege/blob/main/docs/kernel_profiles/"
+    "https://github.com/qaq77w/LSPrivilege-vr-merge/blob/main/docs/kernel_profiles/"
 
 private fun profileDocsUrl(): String =
     ProfileDocsBase + if (Locale.getDefault().language == "zh") {
