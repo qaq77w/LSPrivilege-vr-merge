@@ -4,7 +4,7 @@
 
 ## 产物
 
-- `dist/LSPrivilege-v1.2-vr-merge-extractorfix.apk`
+- `dist/LSPrivilege-v1.2.1-vr-merge-arm64-v8a.apk`
   - arm64-v8a，Android debug 签名
   - 同时替换了 `libextract.so` 与 `liblsprivilege.so`
 - `dist/SHA256SUMS`
