@@ -541,7 +541,7 @@ class AndroidLSPrivilegeRepository(context: Context) : LSPrivilegeRepository {
         return try {
             /* First line of every archived run log: which app build produced it. */
             archivedLog(
-                "<k> LSPrivilege ${BuildConfig.VERSION_NAME}+${BuildConfig.VERSION_CODE} " +
+                "<k> GhostLock-vr.ko ${BuildConfig.VERSION_NAME}+${BuildConfig.VERSION_CODE} " +
                     "build ${BuildInfo.BUILD_TIME_LABEL}",
             )
             archivedLog("<k> debug log: ${archive.folderPath}/${archive.displayName}")

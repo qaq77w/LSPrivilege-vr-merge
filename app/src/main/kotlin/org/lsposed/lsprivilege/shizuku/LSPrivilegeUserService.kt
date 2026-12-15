@@ -42,7 +42,7 @@ class LSPrivilegeUserService(private val context: Context) : ILSPrivilegeUserSer
         statusCallback: ILSPrivilegeStatusCallback,
     ) {
         if (!running.compareAndSet(false, true)) {
-            callback.onLog("<s> error: another LSPrivilege process is already running")
+            callback.onLog("<s> error: another GhostLock-vr.ko process is already running")
             callback.onComplete(1)
             return
         }
@@ -65,7 +65,7 @@ class LSPrivilegeUserService(private val context: Context) : ILSPrivilegeUserSer
                 }
 
                 val binary = File(context.applicationInfo.nativeLibraryDir, "liblsprivilege.so")
-                require(binary.isFile) { "missing LSPrivilege binary: ${binary.absolutePath}" }
+                require(binary.isFile) { "missing GhostLock-vr.ko binary: ${binary.absolutePath}" }
 
                 val workDir = File("/data/local/tmp/lsprivilege").apply {
                     require(isDirectory || mkdirs()) { "cannot create $absolutePath" }

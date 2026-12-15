@@ -1,18 +1,26 @@
-# LSPrivilege
+# GhostLock-vr.ko
 
 [English](README.md)
 
-LSPrivilege 是一款面向 Android 的模块化内核临时提权工具，用于在支持的内核上获取临时 root 并加载 KernelSU、APatch 等 root 管理器。项目设计为支持多个漏洞利用后端而非仅针对单一漏洞（当前已内置 CVE-2026-43499，后续将接入更多后端）。
+> **GhostLock 分支说明**
+>
+> GhostLock-vr.ko 是 [LSPrivilege](https://github.com/LSPosed/LSPrivilege) 改名后的版本，本仓库为 GhostLock 分支。为兼容旧版覆盖升级，Android 包名 `org.lsposed.lsprivilege` 与内部库名保持不变。
+>
+> 已内置当前 vivo Android 15 内核配置 **`6.6.57-android15-8-gda7e4eafe109-abogki418618663-4k`**（`kernel_phys_load = 0xA8000000`，`vr_guard.tracepoint_funcs = 72`）。
+>
+> 本分支对 vivo 手机的 `vr.ko` 做了更彻底的处理：除逐任务清理保护标记外，W1c 还会将 `__tracepoint_sys_exit->funcs` 清零，使 kill-on-syscall-exit 探针对现有任务以及之后 fork 的新任务全部失效。
+
+GhostLock-vr.ko 是一款面向 Android 的模块化内核临时提权工具，用于在支持的内核上获取临时 root 并加载 KernelSU、APatch 等 root 管理器。项目设计为支持多个漏洞利用后端而非仅针对单一漏洞（当前已内置 CVE-2026-43499，后续将接入更多后端）。
 
 ## 使用
 
 1. 从 [KernelSU](https://github.com/tiann/KernelSU)、[SukiSU Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra)、[BakaSU/ReSukiSU](https://github.com/Baka-SU/BakaSU)、[KowSU](https://github.com/KOWX712/KernelSU) 或 [APatch](https://github.com/bmax121/APatch) 下载并安装管理器 APK。
-2. 安装 LSPrivilege APK 并打开。
+2. 安装 GhostLock-vr.ko APK 并打开。
 3. 确认内核受支持后，点击 **执行**。
 
 内核必须精确匹配 `uname -r`。请在[支持设备列表](docs/kernel_profiles/SUPPORTED_DEVICES_ZH.md)中核对内核版本。
 
-如果启用了 Shizuku，请先通过 ADB 启动，再运行 LSPrivilege。点击 LSPrivilege 的状态卡授权。
+如果启用了 Shizuku，请先通过 ADB 启动，再运行 GhostLock-vr.ko。点击 GhostLock-vr.ko 的状态卡授权。
 
 任何自带 `libksud.so` 或 `libapd.so` 的 root 管理器都可提供 `ksud`/`apd` 用于加载模块。内置列表（KernelSU、SukiSU Ultra、ReSukiSU、BakaSU、KowSU、APatch）会自动检测；其他管理器可在 **设置 → 根管理器** 中手动选择。缺 `ksud`/`apd` 时 W1/W2 仍可拿到 uid 0，但不会加载模块。
 

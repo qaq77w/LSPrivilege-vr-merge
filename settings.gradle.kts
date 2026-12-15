@@ -27,6 +27,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "LSPrivilege"
+rootProject.name = "GhostLock-vr.ko"
 include(":app")
 include(":profile-core")

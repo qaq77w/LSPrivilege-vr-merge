@@ -1,10 +1,10 @@
-# LSPrivilege v1.2.1 vr-merge 修复版
+# GhostLock-vr.ko v1.2.2（原 LSPrivilege / GhostLock 分支）
 
-本仓库是 LSPrivilege 的 vr.ko 合并源码（相对基线见 `vr-merge.patch`，合并说明来自原始发布包），并附带重新构建、可安装的修复版 APK。
+本仓库是 **GhostLock 分支**：软件与源码由 **LSPrivilege** 改名为 **GhostLock-vr.ko**。为兼容已有安装，Android 包名 `org.lsposed.lsprivilege` 与内部库名保持不变；仓库仍提供可覆盖升级的 arm64 APK。
 
 ## 产物
 
-- `dist/LSPrivilege-v1.2.1-vr-merge-arm64-v8a.apk`
+- `dist/GhostLock-vr.ko-v1.2.2-arm64-v8a.apk`
   - arm64-v8a，Android debug 签名
   - 同时替换了 `libextract.so` 与 `liblsprivilege.so`
 - `dist/SHA256SUMS`
@@ -20,9 +20,10 @@
 3. 保持 `resources.arsc` 未压缩，使用 v2 签名重新打包 APK；保留原有 vr.ko 拆除代码与字段
 4. 应用内“关于”的源码/许可证链接及配置文档链接全部改指向 `https://github.com/qaq77w/LSPrivilege-vr-merge`
 5. 应用启动时读取本仓库最新 GitHub Release，发现比当前 `versionName` 更新的版本后显示可关闭、非强制的更新提醒；可在“关于”里关闭自动检查或手动检查
-6. 当前内核 `6.6.57-android15-8-gda7e4eafe109-abogki418618663-4k` 已作为内置 profile 打进 APK
+6. 当前内核 `6.6.57-android15-8-gda7e4eafe109-abogki418618663-4k` 已作为内置 profile 打进 APK（`kernel_phys_load = 0xA8000000`，`vr_guard.tracepoint_funcs = 72`）
+7. 针对 vivo 手机的 `vr.ko` 做更彻底的处理：除逐任务清理保护标记外，W1c 还会清零 `__tracepoint_sys_exit->funcs`，使 kill-on-syscall-exit 探针对现有任务及后续 fork 的新任务全局失效
 
-两个库的 `readelf -d` 均可见 `libc.so`、`libm.so`、`libdl.so` 依赖，`--help` 可正常执行。除应用内仓库/文档/许可证链接改指向本仓库外，未改动攻击逻辑。
+两个库的 `readelf -d` 均可见 `libc.so`、`libm.so`、`libdl.so` 依赖，`--help` 可正常执行。应用内仓库/文档/许可证链接已指向本仓库；本次亦更新显示名称与说明，未改动攻击逻辑。
 
 ## 安装说明
 
@@ -31,11 +32,11 @@
 
 ## 发布新版本
 
-1. 修改 `app/build.gradle.kts` 的 `appVersionName`（例如 `1.2.2`）
-2. 推送源码后创建同名 GitHub Release，例如 tag 为 `v1.2.2`，并上传修复版 APK
+1. 修改 `app/build.gradle.kts` 的 `appVersionName`（例如 `1.2.3`）
+2. 推送源码后创建同名 GitHub Release，例如 tag 为 `v1.2.3`，并上传修复版 APK
 3. 已安装应用启动时会检查 `/releases/latest`，对比 tag 中的版本号与自身 `versionName`；只有发现更高版本才提示
 
-自动检查默认开启，保存在 `lsprivilege_prefs` 的 `auto_update_check` 项；“关于”页底部可关闭或立即手动检查。
+自动检查默认开启，保存在 `lsprivilege_prefs` 的 `auto_update_check` 项；“关于”页顶部的“更新”分组可关闭或立即手动检查。
 
 ## 构建环境说明
 

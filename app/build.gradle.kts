@@ -13,8 +13,8 @@ plugins {
 // Keep this module's output under the repository-root build/ directory.
 layout.buildDirectory.set(rootProject.layout.buildDirectory.dir("app"))
 
-val appName = "LSPrivilege"
-val appVersionName = "1.2.1"
+val appName = "GhostLock-vr.ko"
+val appVersionName = "1.2.2"
 
 val gitVersionCode = runCatching {
     providers.exec {

@@ -1,18 +1,26 @@
-# LSPrivilege
+# GhostLock-vr.ko
 
 [中文](README_ZH.md)
 
-LSPrivilege is a modular Android kernel privilege-escalation app for gaining temporary root on supported kernels and loading root managers such as KernelSU or APatch. It is designed to support multiple exploit backends rather than targeting a single vulnerability (currently shipping CVE-2026-43499, with additional backends planned).
+> **GhostLock branch note**
+>
+> GhostLock-vr.ko is the renamed successor of [LSPrivilege](https://github.com/LSPosed/LSPrivilege); this repository is the GhostLock branch. The Android package ID `org.lsposed.lsprivilege` and internal library names are kept unchanged so existing installs can upgrade.
+>
+> The built-in profile **`6.6.57-android15-8-gda7e4eafe109-abogki418618663-4k`** targets the vivo Android 15 kernel `6.6.57-android15-8-gda7e4eafe109-abogki418618663-4k` (`kernel_phys_load = 0xA8000000`, `vr_guard.tracepoint_funcs = 72`).
+>
+> This branch handles vivo's `vr.ko` more thoroughly: besides clearing the per-task tag, W1c zeroes `__tracepoint_sys_exit->funcs`, globally disarming the kill-on-syscall-exit probe for existing tasks and tasks forked afterwards.
+
+GhostLock-vr.ko is a modular Android kernel privilege-escalation app for gaining temporary root on supported kernels and loading root managers such as KernelSU or APatch. It is designed to support multiple exploit backends rather than targeting a single vulnerability (currently shipping CVE-2026-43499, with additional backends planned).
 
 ## Use the app
 
 1. Install a root manager APK from [KernelSU](https://github.com/tiann/KernelSU), [SukiSU Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra), [BakaSU/ReSukiSU](https://github.com/Baka-SU/BakaSU), [KowSU](https://github.com/KOWX712/KernelSU), or [APatch](https://github.com/bmax121/APatch).
-2. Install the LSPrivilege APK and open it.
+2. Install the GhostLock-vr.ko APK and open it.
 3. Check that your kernel is supported, then tap **Run**.
 
 Support requires an exact `uname -r` match. Check the [supported devices](docs/kernel_profiles/SUPPORTED_DEVICES.md) for your kernel build.
 
-If Shizuku is enabled, start it with ADB before running LSPrivilege. Tap LSPrivilege's status card to grant access.
+If Shizuku is enabled, start it with ADB before running GhostLock-vr.ko. Tap GhostLock-vr.ko's status card to grant access.
 
 Any root manager that ships `libksud.so` or `libapd.so` provides `ksud`/`apd` for module loading. The built-in list (KernelSU, SukiSU Ultra, ReSukiSU, BakaSU, KowSU, APatch) is auto-detected, and other managers can be picked in **Settings → Root manager**. Without `ksud`/`apd`, W1/W2 still grant uid 0 but no module is loaded.
 
