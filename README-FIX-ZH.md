@@ -18,6 +18,7 @@
 1. 使用 Android NDK r29 sysroot、动态链接 bionic，重新编译 `liblsprivilege.so`
 2. 使用同一 NDK sysroot、动态链接 bionic，重新编译提取器 `libextract.so`
 3. 保持 `resources.arsc` 未压缩，使用 v2 签名重新打包 APK；保留原有 vr.ko 拆除代码与字段
+4. 应用内“关于”的源码/许可证链接及配置文档链接全部改指向 `https://github.com/qaq77w/LSPrivilege-vr-merge`；APK versionCode 为 3
 
 两个库的 `readelf -d` 均可见 `libc.so`、`libm.so`、`libdl.so` 依赖，`--help` 可正常执行。除应用内仓库/文档/许可证链接改指向本仓库外，未改动攻击逻辑。
 
