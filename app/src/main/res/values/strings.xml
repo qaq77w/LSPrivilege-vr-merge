@@ -265,4 +265,14 @@
     <string name="fallback_label">Fallback route</string>
     <string name="fallback_none">None</string>
     <string name="field_fallback_to">fallback_to</string>
+    <string name="about_auto_update_check">Automatically check for updates</string>
+    <string name="about_auto_update_check_summary">Check GitHub releases in the background at launch; turn off to check manually</string>
+    <string name="about_check_updates">Check for updates</string>
+    <string name="about_check_updates_summary">Check GitHub now for a newer release</string>
+    <string name="update_dialog_title">Update available</string>
+    <string name="update_dialog_message">Version %1$s is available. You have version %2$s.\n\nThis update is optional; you can install it later.</string>
+    <string name="update_dialog_later">Later</string>
+    <string name="update_dialog_open">Open update</string>
+    <string name="update_already_latest">You have the latest version</string>
+    <string name="update_check_failed">Update check failed; try again later</string>
 </resources>

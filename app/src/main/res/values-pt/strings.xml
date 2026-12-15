@@ -268,4 +268,14 @@ Substituí-los pelos novos valores?"</string>
 <string name="w3_shizuku_hint_enable">Habilitar</string>
 <string name="w3_shizuku_hint_message">A última execução falhou no estágio de desvio do seccomp W3. A execução via Shizuku (shell uid, sem seccomp) ignora isso.</string>
 <string name="w3_shizuku_hint_title">Habilitar Shizuku?</string>
+    <string name="about_auto_update_check">Verificar atualizações automaticamente</string>
+    <string name="about_auto_update_check_summary">Verifica novas versões no GitHub ao iniciar; desative para verificar manualmente</string>
+    <string name="about_check_updates">Verificar atualizações</string>
+    <string name="about_check_updates_summary">Verificar agora no GitHub uma versão mais recente</string>
+    <string name="update_dialog_title">Atualização disponível</string>
+    <string name="update_dialog_message">A versão %1$s está disponível. Sua versão é %2$s.\n\nA atualização é opcional; você pode instalá-la depois.</string>
+    <string name="update_dialog_later">Depois</string>
+    <string name="update_dialog_open">Abrir atualização</string>
+    <string name="update_already_latest">Você está na versão mais recente</string>
+    <string name="update_check_failed">Falha ao verificar atualizações; tente novamente mais tarde</string>
 </resources>

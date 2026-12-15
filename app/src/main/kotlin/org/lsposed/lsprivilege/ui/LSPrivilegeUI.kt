@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.lsposed.lsprivilege.R
+import org.lsposed.lsprivilege.BuildConfig
 import org.lsposed.lsprivilege.data.ManagerScanner
 import org.lsposed.lsprivilege.domain.model.CpuPair
 import org.lsposed.lsprivilege.domain.model.ExecutionFieldValue
@@ -143,6 +144,10 @@ data class LSPrivilegeUiState(
     val debugExportEnabled: Boolean = true,
     val debugExportLocation: String = "",
     val debugKernelLogEnabled: Boolean = true,
+    val autoUpdateCheckEnabled: Boolean = true,
+    val updateDialogVisible: Boolean = false,
+    val updateVersion: String = "",
+    val updateUrl: String = "",
     val aboutVisible: Boolean = false,
     val parametersVisible: Boolean = false,
     val profileOverrideVisible: Boolean = false,
@@ -220,6 +225,9 @@ interface LSPrivilegeActions {
     fun onCloseAdvanced()
     fun onShowAbout()
     fun onCloseAbout()
+    fun onAutoUpdateCheckChanged(enabled: Boolean)
+    fun onCheckForUpdates()
+    fun onUpdateDialogDismiss()
     fun onDebugExportChanged(enabled: Boolean)
     fun onDebugExportLocationPick()
     fun onDebugKernelLogChanged(enabled: Boolean)
@@ -360,7 +368,7 @@ internal fun LSPrivilegeApp(
                         AdvancedScreen(state = state, actions = actions)
                     }
                     entry<LSPrivilegeScreen.About>(swipeDismiss = swipeBack) {
-                        AboutScreen(onBack = actions::onCloseAbout)
+                        AboutScreen(state = state, actions = actions, onBack = actions::onCloseAbout)
                     }
                     entry<LSPrivilegeScreen.Parameters>(swipeDismiss = swipeBack) {
                         ParameterScreen(state = state, actions = actions)
@@ -382,6 +390,7 @@ internal fun LSPrivilegeApp(
                     }
                 }
                 LSPrivilegeDialog(state = state, actions = actions)
+                LSPrivilegeUpdateDialog(state = state, actions = actions)
                 LSPrivilegeOverwriteDialog(state = state, actions = actions)
                 LSPrivilegeExecutionSheet(state = state, actions = actions)
                 LSPrivilegeManagerPickerSheet(state = state, actions = actions)
@@ -622,6 +631,53 @@ private fun ManagerPickerRow(
             )
         }
     }
+}
+
+@Composable
+private fun LSPrivilegeUpdateDialog(
+    state: LSPrivilegeUiState,
+    actions: LSPrivilegeActions,
+) {
+    val uriHandler = LocalUriHandler.current
+    OverlayDialog(
+        show = state.updateDialogVisible,
+        title = stringResource(R.string.update_dialog_title),
+        onDismissRequest = actions::onUpdateDialogDismiss,
+        onDismissFinished = actions::onUpdateDialogDismiss,
+        content = {
+            Text(
+                text = stringResource(
+                    R.string.update_dialog_message,
+                    state.updateVersion,
+                    BuildConfig.VERSION_NAME,
+                ),
+                modifier = Modifier.fillMaxWidth(),
+                style = MiuixTheme.textStyles.body2,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 16.dp),
+            ) {
+                TextButton(
+                    modifier = Modifier.weight(1f),
+                    text = stringResource(R.string.update_dialog_later),
+                    onClick = actions::onUpdateDialogDismiss,
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                TextButton(
+                    modifier = Modifier.weight(1f),
+                    text = stringResource(R.string.update_dialog_open),
+                    colors = ButtonDefaults.textButtonColorsPrimary(),
+                    onClick = {
+                        uriHandler.openUri(state.updateUrl)
+                        actions.onUpdateDialogDismiss()
+                    },
+                )
+            }
+        },
+    )
 }
 
 @Composable

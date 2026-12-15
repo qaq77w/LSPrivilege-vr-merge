@@ -1,4 +1,4 @@
-# LSPrivilege v1.2 vr-merge 修复版
+# LSPrivilege v1.2.1 vr-merge 修复版
 
 本仓库是 LSPrivilege 的 vr.ko 合并源码（相对基线见 `vr-merge.patch`，合并说明来自原始发布包），并附带重新构建、可安装的修复版 APK。
 
@@ -18,7 +18,9 @@
 1. 使用 Android NDK r29 sysroot、动态链接 bionic，重新编译 `liblsprivilege.so`
 2. 使用同一 NDK sysroot、动态链接 bionic，重新编译提取器 `libextract.so`
 3. 保持 `resources.arsc` 未压缩，使用 v2 签名重新打包 APK；保留原有 vr.ko 拆除代码与字段
-4. 应用内“关于”的源码/许可证链接及配置文档链接全部改指向 `https://github.com/qaq77w/LSPrivilege-vr-merge`；APK versionCode 为 3
+4. 应用内“关于”的源码/许可证链接及配置文档链接全部改指向 `https://github.com/qaq77w/LSPrivilege-vr-merge`
+5. 应用启动时读取本仓库最新 GitHub Release，发现比当前 `versionName` 更新的版本后显示可关闭、非强制的更新提醒；可在“关于”里关闭自动检查或手动检查
+6. 当前内核 `6.6.57-android15-8-gda7e4eafe109-abogki418618663-4k` 已作为内置 profile 打进 APK
 
 两个库的 `readelf -d` 均可见 `libc.so`、`libm.so`、`libdl.so` 依赖，`--help` 可正常执行。除应用内仓库/文档/许可证链接改指向本仓库外，未改动攻击逻辑。
 
@@ -26,6 +28,14 @@
 
 1. APK 使用新的 Android debug 证书签名。若手机上已有其他证书签名、包名相同的 LSPrivilege，需要先卸载；从早期修复版（同一调试密钥）升级可直接覆盖
 2. 当前内核 `6.6.57-android15-8-gda7e4eafe109-abogki418618663-4k` 已加入 App 内置 `kernel_profiles`，安装后可直接使用；其他内核仍用 App 内“解析本地镜像”生成。单独的 offsets.conf 不随仓库发布
+
+## 发布新版本
+
+1. 修改 `app/build.gradle.kts` 的 `appVersionName`（例如 `1.2.2`）
+2. 推送源码后创建同名 GitHub Release，例如 tag 为 `v1.2.2`，并上传修复版 APK
+3. 已安装应用启动时会检查 `/releases/latest`，对比 tag 中的版本号与自身 `versionName`；只有发现更高版本才提示
+
+自动检查默认开启，保存在 `lsprivilege_prefs` 的 `auto_update_check` 项；“关于”页底部可关闭或立即手动检查。
 
 ## 构建环境说明
 

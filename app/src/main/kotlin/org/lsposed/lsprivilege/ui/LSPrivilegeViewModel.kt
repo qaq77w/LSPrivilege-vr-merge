@@ -4,7 +4,10 @@ import android.net.Uri
 import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import org.lsposed.lsprivilege.BuildConfig
 import org.lsposed.lsprivilege.R
+import org.lsposed.lsprivilege.data.update.GitHubUpdateChecker
+import org.lsposed.lsprivilege.data.update.UpdateCheckResult
 import org.lsposed.lsprivilege.domain.model.CpuPair
 import org.lsposed.lsprivilege.domain.model.KernelSnapshot
 import org.lsposed.lsprivilege.domain.model.LogTone
@@ -56,6 +59,7 @@ private enum class ParseDialogStage { Mode, Attach }
 
 class LSPrivilegeViewModel(
     private val repository: LSPrivilegeRepository,
+    private val updateChecker: GitHubUpdateChecker,
 ) : ViewModel() {
     private val effectChannel = Channel<LSPrivilegeEffect>(Channel.BUFFERED)
     private val mutableState = MutableStateFlow(LSPrivilegeUiState())
@@ -84,15 +88,22 @@ class LSPrivilegeViewModel(
     private var pendingAttachOptions: List<AttachOption> = emptyList()
     private var parseDialogStage = ParseDialogStage.Mode
     private var pendingConfirmation: PendingConfirmation? = null
+    private var updateCheckInFlight = false
 
     fun initialize() {
         if (initialized) return
         initialized = true
+        mutableState.update {
+            it.copy(autoUpdateCheckEnabled = updateChecker.autoCheckEnabled)
+        }
         repository.setShizukuStatusListener { refreshAccessStatus() }
         viewModelScope.launch {
             refreshSnapshot()
             applyRecommendedShizuku()
             maybeSuggestShizukuForW3()
+        }
+        if (updateChecker.autoCheckEnabled) {
+            checkForUpdates(manual = false)
         }
     }
 
@@ -144,6 +155,48 @@ class LSPrivilegeViewModel(
 
     fun refreshAccessStatus() {
         if (initialized) viewModelScope.launch { refreshSnapshot() }
+    }
+
+    fun onAutoUpdateCheckChanged(enabled: Boolean) {
+        if (state.value.autoUpdateCheckEnabled == enabled) return
+        updateChecker.autoCheckEnabled = enabled
+        mutableState.update { it.copy(autoUpdateCheckEnabled = enabled) }
+        if (enabled) checkForUpdates(manual = false)
+    }
+
+    fun onCheckForUpdates() {
+        checkForUpdates(manual = true)
+    }
+
+    fun onUpdateDialogDismiss() {
+        mutableState.update { it.copy(updateDialogVisible = false) }
+    }
+
+    private fun checkForUpdates(manual: Boolean) {
+        if (updateCheckInFlight) return
+        updateCheckInFlight = true
+        viewModelScope.launch {
+            val result = runCatching { updateChecker.check(BuildConfig.VERSION_NAME) }
+                .getOrElse { UpdateCheckResult.Failed(it.message.orEmpty()) }
+            updateCheckInFlight = false
+            when (result) {
+                is UpdateCheckResult.Available -> mutableState.update {
+                    it.copy(
+                        updateDialogVisible = true,
+                        updateVersion = result.update.version,
+                        updateUrl = result.update.downloadUrl,
+                    )
+                }
+
+                UpdateCheckResult.UpToDate -> if (manual) {
+                    send(LSPrivilegeEffect.Toast(R.string.update_already_latest))
+                }
+
+                is UpdateCheckResult.Failed -> if (manual) {
+                    send(LSPrivilegeEffect.Toast(R.string.update_check_failed))
+                }
+            }
+        }
     }
 
     /* profile-ui: the controller owns loading, merging and persistence. */

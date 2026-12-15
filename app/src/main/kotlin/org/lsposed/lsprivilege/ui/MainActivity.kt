@@ -22,11 +22,17 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import org.lsposed.lsprivilege.LSPrivilegeApplication
 import org.lsposed.lsprivilege.R
+import org.lsposed.lsprivilege.data.update.GitHubUpdateChecker
 
 class MainActivity : ComponentActivity() {
     private val viewModel by viewModels<LSPrivilegeViewModel> {
         viewModelFactory {
-            initializer { LSPrivilegeViewModel((application as LSPrivilegeApplication).createRepository()) }
+            initializer {
+                LSPrivilegeViewModel(
+                    (application as LSPrivilegeApplication).createRepository(),
+                    GitHubUpdateChecker(applicationContext),
+                )
+            }
         }
     }
 
@@ -211,6 +217,10 @@ private fun LSPrivilegeRoute(
             override fun onCloseAdvanced() = viewModel.onCloseAdvanced()
             override fun onShowAbout() = viewModel.onShowAbout()
             override fun onCloseAbout() = viewModel.onCloseAbout()
+            override fun onAutoUpdateCheckChanged(enabled: Boolean) =
+                viewModel.onAutoUpdateCheckChanged(enabled)
+            override fun onCheckForUpdates() = viewModel.onCheckForUpdates()
+            override fun onUpdateDialogDismiss() = viewModel.onUpdateDialogDismiss()
             override fun onDebugExportChanged(enabled: Boolean) = viewModel.onDebugExportChanged(enabled)
             override fun onDebugExportLocationPick() = viewModel.onDebugExportLocationPick()
             override fun onDebugKernelLogChanged(enabled: Boolean) =

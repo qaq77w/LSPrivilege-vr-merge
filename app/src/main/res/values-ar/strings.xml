@@ -268,4 +268,14 @@
     <string name="fallback_label">المسار البديل</string>
     <string name="fallback_none">لا يوجد</string>
     <string name="field_fallback_to">fallback_to</string>
+    <string name="about_auto_update_check">التحقق التلقائي من التحديثات</string>
+    <string name="about_auto_update_check_summary">يتحقق من أحدث إصدار على GitHub عند التشغيل؛ أوقفه للتحقق يدويًا</string>
+    <string name="about_check_updates">التحقق من التحديثات</string>
+    <string name="about_check_updates_summary">تحقق الآن من GitHub بحثًا عن إصدار أحدث</string>
+    <string name="update_dialog_title">يتوفر تحديث</string>
+    <string name="update_dialog_message">الإصدار %1$s متاح. إصدارك الحالي %2$s.\n\nالتحديث اختياري ويمكنك تثبيته لاحقًا.</string>
+    <string name="update_dialog_later">لاحقًا</string>
+    <string name="update_dialog_open">فتح التحديث</string>
+    <string name="update_already_latest">لديك أحدث إصدار</string>
+    <string name="update_check_failed">فشل التحقق من التحديثات؛ حاول لاحقًا</string>
 </resources>

@@ -45,12 +45,17 @@ import top.yukonga.miuix.kmp.basic.rememberTopAppBarState
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Back
 import top.yukonga.miuix.kmp.preference.ArrowPreference
+import top.yukonga.miuix.kmp.preference.SwitchPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.utils.overScrollVertical
 import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 
 @Composable
-internal fun AboutScreen(onBack: () -> Unit) {
+internal fun AboutScreen(
+    state: LSPrivilegeUiState,
+    actions: LSPrivilegeActions,
+    onBack: () -> Unit,
+) {
     val scrollBehavior = MiuixScrollBehavior(rememberTopAppBarState())
     val listState = rememberLazyListState()
     val heroHeight = 300.dp
@@ -152,6 +157,25 @@ internal fun AboutScreen(onBack: () -> Unit) {
                     summary = "github.com/qaq77w/LSPrivilege-vr-merge",
                     onClick = { uriHandler.openUri("https://github.com/qaq77w/LSPrivilege-vr-merge") },
                 )
+            }
+            item(key = "auto-update") {
+                Card {
+                    SwitchPreference(
+                        checked = state.autoUpdateCheckEnabled,
+                        onCheckedChange = actions::onAutoUpdateCheckChanged,
+                        title = stringResource(R.string.about_auto_update_check),
+                        summary = stringResource(R.string.about_auto_update_check_summary),
+                    )
+                }
+            }
+            item(key = "check-update") {
+                Card {
+                    ArrowPreference(
+                        title = stringResource(R.string.about_check_updates),
+                        summary = stringResource(R.string.about_check_updates_summary),
+                        onClick = actions::onCheckForUpdates,
+                    )
+                }
             }
             item(key = "origins-title") {
                 SmallTitle(text = stringResource(R.string.about_origins))
