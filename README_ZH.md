@@ -79,6 +79,8 @@ build/extract/release/lsprivilege-extract OTA.zip --format conf --out profile.co
 
 采用 [Apache License 2.0](LICENSE)，基于以下项目：
 
+- [YuKongA](https://github.com/YuKongA)：GhostLock 原版应用作者；该项目后来改名为 [LSPosed/LSPrivilege](https://github.com/LSPosed/LSPrivilege)
+- [DONGDERS/Ghostlock-vr](https://github.com/DONGDERS/Ghostlock-vr)：GhostLock-vr 分支，其 `vr.ko` W1c 与 zstd 相关改动已合入本分支
 - [NebuSec/CyberMeowfia](https://github.com/NebuSec/CyberMeowfia)
 - [JoinChang/ghostlock-oneplus](https://github.com/JoinChang/ghostlock-oneplus)
 - [x-spy/CVE-2026-43499-popsicle](https://github.com/x-spy/CVE-2026-43499-popsicle)

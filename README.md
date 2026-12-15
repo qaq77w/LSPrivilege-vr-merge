@@ -79,6 +79,8 @@ Import `profile.conf` in the app. Omit `--xbl-config` if you do not have that im
 
 Licensed under [Apache License 2.0](LICENSE). Based on:
 
+- [YuKongA](https://github.com/YuKongA) — original GhostLock app author; the upstream project was later renamed to [LSPosed/LSPrivilege](https://github.com/LSPosed/LSPrivilege)
+- [DONGDERS/Ghostlock-vr](https://github.com/DONGDERS/Ghostlock-vr) — GhostLock-vr fork whose `vr.ko` W1c and zstd work were merged into this branch
 - [NebuSec/CyberMeowfia](https://github.com/NebuSec/CyberMeowfia)
 - [JoinChang/ghostlock-oneplus](https://github.com/JoinChang/ghostlock-oneplus)
 - [x-spy/CVE-2026-43499-popsicle](https://github.com/x-spy/CVE-2026-43499-popsicle)
