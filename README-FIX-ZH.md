@@ -7,12 +7,6 @@
 - `dist/LSPrivilege-v1.2-vr-merge-extractorfix.apk`
   - arm64-v8a，Android debug 签名
   - 同时替换了 `libextract.so` 与 `liblsprivilege.so`
-- `dist/offsets.conf`
-  - 适用于 `6.6.57-android15-8-gda7e4eafe109-abogki418618663-4k`
-  - `kernel_phys_load = 0xA8000000`
-  - 含 `vr_guard`、`vr_sys_exit_tp`、`sys_exit_tp_funcs`
-- `dist/offsets-fast.conf`
-  - 同上，但缩短了成功路径上的固定等待
 - `dist/SHA256SUMS`
 
 ## 修复内容
@@ -25,13 +19,12 @@
 2. 使用同一 NDK sysroot、动态链接 bionic，重新编译提取器 `libextract.so`
 3. 保持 `resources.arsc` 未压缩，使用 v2 签名重新打包 APK；保留原有 vr.ko 拆除代码与字段
 
-两个库的 `readelf -d` 均可见 `libc.so`、`libm.so`、`libdl.so` 依赖，`--help` 可正常执行。源码逻辑未作修改。
+两个库的 `readelf -d` 均可见 `libc.so`、`libm.so`、`libdl.so` 依赖，`--help` 可正常执行。除应用内仓库/文档/许可证链接改指向本仓库外，未改动攻击逻辑。
 
 ## 安装说明
 
 1. APK 使用新的 Android debug 证书签名。若手机上已有其他证书签名、包名相同的 LSPrivilege，需要先卸载；从早期修复版（同一调试密钥）升级可直接覆盖
-2. 安装后进入“加载配置 → 导入 offsets.conf（v2）”，选择 `dist/offsets.conf` 或 `dist/offsets-fast.conf`
-3. 若使用快速配置后重试次数增加，回退到 `offsets.conf`
+2. 内核配置不入库，直接使用 App 内的“解析本地镜像”生成配置；修复版 APK 已使用可正常启动的提取器
 
 ## 构建环境说明
 
