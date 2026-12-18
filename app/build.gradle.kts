@@ -14,7 +14,7 @@ plugins {
 layout.buildDirectory.set(rootProject.layout.buildDirectory.dir("app"))
 
 val appName = "GhostLock-vr.ko"
-val appVersionName = "1.2.2"
+val appVersionName = "1.2.3"
 
 val gitVersionCode = runCatching {
     providers.exec {

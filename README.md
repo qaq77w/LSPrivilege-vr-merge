@@ -6,7 +6,7 @@
 >
 > GhostLock-vr.ko is the renamed successor of [LSPrivilege](https://github.com/LSPosed/LSPrivilege); this repository is the GhostLock branch. The Android package ID `org.lsposed.lsprivilege` and internal library names are kept unchanged so existing installs can upgrade.
 >
-> The built-in profile **`6.6.57-android15-8-gda7e4eafe109-abogki418618663-4k`** targets the vivo Android 15 kernel `6.6.57-android15-8-gda7e4eafe109-abogki418618663-4k` (`kernel_phys_load = 0xA8000000`, `vr_guard.tracepoint_funcs = 72`).
+> Built-in profiles include **`6.6.57-android15-8-gda7e4eafe109-abogki418618663-4k`** (`kernel_phys_load = 0xA8000000`) and the newly added **`6.6.89-android15-8-g1f71897ac249-abogki467805059-4k`** (`kernel_phys_load = null`, runtime fallback), both with `vr_guard.tracepoint_funcs = 72` for vivo Android 15 kernels.
 >
 > This branch handles vivo's `vr.ko` more thoroughly: besides clearing the per-task tag, W1c zeroes `__tracepoint_sys_exit->funcs`, globally disarming the kill-on-syscall-exit probe for existing tasks and tasks forked afterwards.
 

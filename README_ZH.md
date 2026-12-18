@@ -6,7 +6,7 @@
 >
 > GhostLock-vr.ko 是 [LSPrivilege](https://github.com/LSPosed/LSPrivilege) 改名后的版本，本仓库为 GhostLock 分支。为兼容旧版覆盖升级，Android 包名 `org.lsposed.lsprivilege` 与内部库名保持不变。
 >
-> 已内置当前 vivo Android 15 内核配置 **`6.6.57-android15-8-gda7e4eafe109-abogki418618663-4k`**（`kernel_phys_load = 0xA8000000`，`vr_guard.tracepoint_funcs = 72`）。
+> 已内置 vivo Android 15 内核配置 **`6.6.57-android15-8-gda7e4eafe109-abogki418618663-4k`**（`kernel_phys_load = 0xA8000000`）与新增的 **`6.6.89-android15-8-g1f71897ac249-abogki467805059-4k`**（`kernel_phys_load = null`，运行时回退），两者均带 `vr_guard.tracepoint_funcs = 72`。
 >
 > 本分支对 vivo 手机的 `vr.ko` 做了更彻底的处理：除逐任务清理保护标记外，W1c 还会将 `__tracepoint_sys_exit->funcs` 清零，使 kill-on-syscall-exit 探针对现有任务以及之后 fork 的新任务全部失效。
 
